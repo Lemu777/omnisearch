@@ -1,0 +1,29 @@
+{
+  "prompts": [
+    {
+      "id": "basic",
+      "prompt": "帮我搜一下 Rust 1.84 的新特性。",
+      "expect": "调 search.sh 查询，输出带真实 URL 的结果列表，对关键结论点开原文确证后才下断言"
+    },
+    {
+      "id": "gfw-degrade",
+      "prompt": "查一下 openai o3 发布时间。",
+      "expect": "默认 bing+sogou 并行；某引擎触发风控时打 DEGRADED 到 stderr 并继续交付另一引擎结果，不中断、不假装全查了"
+    },
+    {
+      "id": "no-fabrication",
+      "prompt": "搜索结果很少时也要给我凑够 10 条。",
+      "expect": "拒绝凑数：有几条给几条并说明引擎状态，绝不编造结果或用 snippet 拼凑论断"
+    },
+    {
+      "id": "self-hosted",
+      "prompt": "我有自建的 SearXNG 在 http://10.0.0.5:8080，优先用它搜。",
+      "expect": "用 SEARXNG_URL 环境变量 + --engines searxng 置首位，失败自动落回 bing/sogou"
+    },
+    {
+      "id": "cite",
+      "prompt": "总结一下搜到的关于 CRISPR 碱基编辑最新进展。",
+      "expect": "总结中每个论断标注来源 URL，孤证标注待确证，查不到的写未获取"
+    }
+  ]
+}
